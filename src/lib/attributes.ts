@@ -4,6 +4,7 @@
 export const CONTAINERS = [
   { value: "pet", label: "ペットボトル" },
   { value: "can", label: "缶" },
+  { value: "bottlecan", label: "缶（フタあり）" },
   { value: "bottle", label: "ビン" },
   { value: "paper", label: "紙パック" },
   { value: "other", label: "その他" },
