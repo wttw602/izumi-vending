@@ -54,30 +54,45 @@ async function main() {
   const [pTea, pCoffee, pWater, pCola, pSports] = await db
     .insert(products)
     .values([
-      { slug: "iyemon", name: "伊右衛門", brand: "サントリー", category: "tea" },
+      {
+        slug: "iyemon",
+        name: "伊右衛門",
+        brand: "サントリー",
+        category: "tea",
+        container: "pet",
+        sizeMl: 600,
+      },
       {
         slug: "boss-cafe",
         name: "BOSS 微糖",
         brand: "サントリー",
         category: "coffee",
+        container: "can",
+        sizeMl: 185,
       },
       {
         slug: "iroha-water",
         name: "い・ろ・は・す",
         brand: "コカ・コーラ",
         category: "water",
+        container: "pet",
+        sizeMl: 555,
       },
       {
         slug: "coca-cola",
         name: "コカ・コーラ",
         brand: "コカ・コーラ",
         category: "carbonated",
+        container: "pet",
+        sizeMl: 500,
       },
       {
         slug: "pocari",
         name: "ポカリスエット",
         brand: "大塚製薬",
         category: "sports",
+        container: "pet",
+        sizeMl: 500,
       },
     ])
     .returning({ id: products.id })
@@ -90,19 +105,28 @@ async function main() {
       {
         buildingId: media,
         floorNumber: 1,
+        code: "M042",
         locationNote: "1F 入口の自動ドア横",
+        acceptsCash: true,
+        cashless: "transit,qr",
         lastVerifiedAt: "2026-06-28",
       },
       {
         buildingId: cafeteria,
         floorNumber: 1,
+        code: "C001",
         locationNote: "食堂レジ横",
+        acceptsCash: true,
+        cashless: "transit,qr,credit,emoney",
         lastVerifiedAt: "2026-06-27",
       },
       {
         buildingId: library,
         floorNumber: 1,
+        code: "L015",
         locationNote: "図書館エントランス",
+        acceptsCash: true,
+        cashless: "transit",
         lastVerifiedAt: "2026-06-25",
       },
     ])
@@ -111,13 +135,13 @@ async function main() {
 
   // 中間テーブル（取扱商品・価格）
   await db.insert(machineProducts).values([
-    { machineId: m1, productId: pWater, price: 130 },
-    { machineId: m1, productId: pCoffee, price: 140 },
-    { machineId: m1, productId: pCola, price: 160 },
-    { machineId: m2, productId: pTea, price: 120 },
-    { machineId: m2, productId: pSports, price: 150 },
-    { machineId: m3, productId: pWater, price: 120 },
-    { machineId: m3, productId: pCoffee, price: 130 },
+    { machineId: m1, productId: pWater, price: 130, temperature: "cold" },
+    { machineId: m1, productId: pCoffee, price: 140, temperature: "hot" },
+    { machineId: m1, productId: pCola, price: 160, temperature: "cold" },
+    { machineId: m2, productId: pTea, price: 120, temperature: "cold" },
+    { machineId: m2, productId: pSports, price: 150, temperature: "cold" },
+    { machineId: m3, productId: pWater, price: 120, temperature: "cold" },
+    { machineId: m3, productId: pCoffee, price: 130, temperature: "hot" },
   ]);
 
   console.log("Seed complete.");

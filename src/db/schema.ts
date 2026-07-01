@@ -45,7 +45,12 @@ export const machines = sqliteTable("machines", {
     .notNull()
     .references(() => buildings.id, { onDelete: "cascade" }),
   floorNumber: integer("floor_number").notNull(),
+  code: text("code"), // 業者側の管理番号（例: M042）。あれば名前として表示
   locationNote: text("location_note"), // 「エレベーター横」等
+  acceptsCash: integer("accepts_cash", { mode: "boolean" })
+    .notNull()
+    .default(true), // 現金対応
+  cashless: text("cashless"), // キャッシュレス種別のCSV（transit,qr,credit,emoney）
   // フロア画像内ピクセル座標（図面ありの場合のみ）
   x: real("x"),
   y: real("y"),
@@ -62,6 +67,8 @@ export const products = sqliteTable("products", {
   name: text("name").notNull(),
   brand: text("brand"),
   category: text("category"), // coffee / tea / water / carbonated / etc
+  container: text("container"), // pet / can / bottle / paper / other
+  sizeMl: integer("size_ml"), // 内容量(ml)
   imageUrl: text("image_url"),
 });
 
@@ -77,6 +84,7 @@ export const machineProducts = sqliteTable(
       .notNull()
       .references(() => products.id, { onDelete: "cascade" }),
     price: integer("price"), // 自販機ごとに価格が違う場合がある
+    temperature: text("temperature"), // cold / hot（つめたい・あたたかい）
     available: integer("available", { mode: "boolean" })
       .notNull()
       .default(true), // 在庫（売り切れ・撤去の一時表現）

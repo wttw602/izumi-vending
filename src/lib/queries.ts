@@ -16,6 +16,9 @@ export type ProductOnMachine = {
   name: string;
   brand: string | null;
   category: string | null;
+  container: string | null;
+  sizeMl: number | null;
+  temperature: string | null;
   price: number | null;
   available: boolean;
 };
@@ -24,7 +27,10 @@ export type MachineWithProducts = {
   id: number;
   buildingId: number;
   floorNumber: number;
+  code: string | null;
   locationNote: string | null;
+  acceptsCash: boolean;
+  cashless: string | null;
   x: number | null;
   y: number | null;
   lastVerifiedAt: string | null;
@@ -147,11 +153,15 @@ export type SearchRow = {
   productName: string;
   brand: string | null;
   category: string | null;
+  container: string | null;
+  sizeMl: number | null;
+  temperature: string | null;
   price: number | null;
   available: boolean;
   buildingName: string;
   buildingSlug: string;
   floorNumber: number;
+  machineCode: string | null;
   locationNote: string | null;
 };
 
@@ -164,11 +174,15 @@ export async function getSearchRows(): Promise<SearchRow[]> {
       productName: products.name,
       brand: products.brand,
       category: products.category,
+      container: products.container,
+      sizeMl: products.sizeMl,
+      temperature: machineProducts.temperature,
       price: machineProducts.price,
       available: machineProducts.available,
       buildingName: buildings.name,
       buildingSlug: buildings.slug,
       floorNumber: machines.floorNumber,
+      machineCode: machines.code,
       locationNote: machines.locationNote,
     })
     .from(machineProducts)
@@ -194,6 +208,9 @@ async function attachProducts(
             name: products.name,
             brand: products.brand,
             category: products.category,
+            container: products.container,
+            sizeMl: products.sizeMl,
+            temperature: machineProducts.temperature,
             price: machineProducts.price,
             available: machineProducts.available,
           })
@@ -211,6 +228,9 @@ async function attachProducts(
       name: p.name,
       brand: p.brand,
       category: p.category,
+      container: p.container,
+      sizeMl: p.sizeMl,
+      temperature: p.temperature,
       price: p.price,
       available: p.available,
     });
@@ -221,7 +241,10 @@ async function attachProducts(
     id: m.id,
     buildingId: m.buildingId,
     floorNumber: m.floorNumber,
+    code: m.code,
     locationNote: m.locationNote,
+    acceptsCash: m.acceptsCash,
+    cashless: m.cashless,
     x: m.x,
     y: m.y,
     lastVerifiedAt: m.lastVerifiedAt,

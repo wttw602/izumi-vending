@@ -29,6 +29,7 @@ export default async function MachinePage({
       </div>
 
       <h1 className="text-2xl font-bold">
+        {machine.code ? `${machine.code}・` : ""}
         {machine.building.name} {machine.floorNumber}F の自販機
       </h1>
 

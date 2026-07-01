@@ -30,17 +30,23 @@ function readFields(formData: FormData) {
   const name = String(formData.get("name") ?? "").trim();
   const brand = String(formData.get("brand") ?? "").trim() || null;
   const category = String(formData.get("category") ?? "").trim() || null;
+  const container = String(formData.get("container") ?? "").trim() || null;
+  const sizeRaw = String(formData.get("sizeMl") ?? "").trim();
+  const sizeMl = sizeRaw === "" ? null : Number(sizeRaw);
   const imageUrl = String(formData.get("imageUrl") ?? "").trim() || null;
   const slugInput = String(formData.get("slug") ?? "").trim();
-  return { name, brand, category, imageUrl, slugInput };
+  return { name, brand, category, container, sizeMl, imageUrl, slugInput };
 }
 
 export async function createProduct(formData: FormData) {
   await requireAdmin();
-  const { name, brand, category, imageUrl, slugInput } = readFields(formData);
+  const { name, brand, category, container, sizeMl, imageUrl, slugInput } =
+    readFields(formData);
   if (!name) return;
   const slug = await ensureUniqueSlug(slugify(slugInput || name, "product"));
-  await db.insert(products).values({ name, slug, brand, category, imageUrl });
+  await db
+    .insert(products)
+    .values({ name, slug, brand, category, container, sizeMl, imageUrl });
   revalidatePath("/admin/products");
   revalidatePath("/search");
 }
@@ -49,12 +55,13 @@ export async function updateProduct(formData: FormData) {
   await requireAdmin();
   const id = Number(formData.get("id"));
   if (!id) return;
-  const { name, brand, category, imageUrl, slugInput } = readFields(formData);
+  const { name, brand, category, container, sizeMl, imageUrl, slugInput } =
+    readFields(formData);
   if (!name) return;
   const slug = await ensureUniqueSlug(slugify(slugInput || name, "product"), id);
   await db
     .update(products)
-    .set({ name, slug, brand, category, imageUrl })
+    .set({ name, slug, brand, category, container, sizeMl, imageUrl })
     .where(eq(products.id, id));
   revalidatePath("/admin/products");
   revalidatePath("/search");

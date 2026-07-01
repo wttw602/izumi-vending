@@ -5,6 +5,7 @@ import { db } from "@/db";
 import { products } from "@/db/schema";
 import { updateProduct, deleteProduct } from "../actions";
 import { CATEGORIES } from "@/lib/categories";
+import { CONTAINERS } from "@/lib/attributes";
 import { input, label, btnPrimary, btnDanger, card } from "@/lib/ui";
 
 export const dynamic = "force-dynamic";
@@ -76,6 +77,36 @@ export default async function AdminProductDetailPage({
                 </option>
               ))}
             </select>
+          </div>
+          <div>
+            <label className={label} htmlFor="container">
+              容器
+            </label>
+            <select
+              id="container"
+              name="container"
+              defaultValue={product.container ?? ""}
+              className={input}
+            >
+              <option value="">未設定</option>
+              {CONTAINERS.map((c) => (
+                <option key={c.value} value={c.value}>
+                  {c.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className={label} htmlFor="sizeMl">
+              サイズ（ml）
+            </label>
+            <input
+              id="sizeMl"
+              name="sizeMl"
+              type="number"
+              defaultValue={product.sizeMl ?? ""}
+              className={input}
+            />
           </div>
           <div>
             <label className={label} htmlFor="imageUrl">

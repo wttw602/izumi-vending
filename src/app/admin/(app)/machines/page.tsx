@@ -3,6 +3,7 @@ import { asc, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { buildings, machines } from "@/db/schema";
 import { createMachine } from "./actions";
+import { CASHLESS_METHODS } from "@/lib/attributes";
 import { input, label, btnPrimary, card } from "@/lib/ui";
 
 export const dynamic = "force-dynamic";
@@ -16,6 +17,7 @@ export default async function AdminMachinesPage() {
   const machineRows = await db
     .select({
       id: machines.id,
+      code: machines.code,
       floorNumber: machines.floorNumber,
       locationNote: machines.locationNote,
       lastVerifiedAt: machines.lastVerifiedAt,
@@ -80,6 +82,17 @@ export default async function AdminMachinesPage() {
               />
             </div>
             <div>
+              <label className={label} htmlFor="code">
+                管理番号（例: M042）
+              </label>
+              <input
+                id="code"
+                name="code"
+                placeholder="自販機に記載の番号"
+                className={input}
+              />
+            </div>
+            <div>
               <label className={label} htmlFor="locationNote">
                 位置メモ（例: エレベーター横）
               </label>
@@ -96,6 +109,21 @@ export default async function AdminMachinesPage() {
                 defaultValue={today}
                 className={input}
               />
+            </div>
+            <div className="sm:col-span-2">
+              <span className={label}>支払い方法</span>
+              <div className="mt-1 flex flex-wrap gap-4 rounded-md border border-border bg-background px-3 py-2 text-sm">
+                <label className="flex items-center gap-1.5">
+                  <input type="checkbox" name="acceptsCash" defaultChecked />
+                  現金
+                </label>
+                {CASHLESS_METHODS.map((m) => (
+                  <label key={m.value} className="flex items-center gap-1.5">
+                    <input type="checkbox" name="cashless" value={m.value} />
+                    {m.label}
+                  </label>
+                ))}
+              </div>
             </div>
             <div className="sm:col-span-2">
               <button type="submit" className={btnPrimary}>
@@ -119,6 +147,7 @@ export default async function AdminMachinesPage() {
               >
                 <div>
                   <div className="font-medium">
+                    {m.code ? `${m.code}・` : ""}
                     {m.buildingName} {m.floorNumber}F
                   </div>
                   <div className="text-xs text-muted">

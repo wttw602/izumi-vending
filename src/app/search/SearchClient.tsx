@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { SearchRow } from "@/lib/queries";
 import { CATEGORIES, categoryLabel } from "@/lib/categories";
+import { containerLabel, temperatureMeta } from "@/lib/attributes";
 import { input } from "@/lib/ui";
 
 export function SearchClient({ rows }: { rows: SearchRow[] }) {
@@ -79,7 +80,12 @@ export function SearchClient({ rows }: { rows: SearchRow[] }) {
                 <div>
                   <span className="font-bold">{product.productName}</span>
                   <span className="ml-2 text-xs text-muted">
-                    {[product.brand, categoryLabel(product.category)]
+                    {[
+                      product.brand,
+                      categoryLabel(product.category),
+                      containerLabel(product.container),
+                      product.sizeMl ? `${product.sizeMl}ml` : "",
+                    ]
                       .filter(Boolean)
                       .join(" ・ ")}
                   </span>
@@ -98,8 +104,20 @@ export function SearchClient({ rows }: { rows: SearchRow[] }) {
                       href={`/machines/${m.machineId}`}
                       className="hover:text-accent hover:underline"
                     >
+                      {m.machineCode ? `${m.machineCode}・` : ""}
                       {m.buildingName} {m.floorNumber}F
                       {m.locationNote ? ` ・ ${m.locationNote}` : ""}
+                      {(() => {
+                        const meta = temperatureMeta(m.temperature);
+                        return meta ? (
+                          <span
+                            className="ml-1.5 rounded px-1 text-[10px] font-bold text-white"
+                            style={{ backgroundColor: meta.color }}
+                          >
+                            {meta.short}
+                          </span>
+                        ) : null;
+                      })()}
                       {!m.available && (
                         <span className="ml-2 text-xs text-red-500">
                           売切

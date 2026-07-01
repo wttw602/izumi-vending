@@ -11,6 +11,18 @@ function today(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
+function readPayment(formData: FormData) {
+  const code = String(formData.get("code") ?? "").trim() || null;
+  const acceptsCash = formData.get("acceptsCash") === "on";
+  const cashless =
+    formData
+      .getAll("cashless")
+      .map((v) => String(v))
+      .filter(Boolean)
+      .join(",") || null;
+  return { code, acceptsCash, cashless };
+}
+
 export async function createMachine(formData: FormData) {
   await requireAdmin();
   const buildingId = Number(formData.get("buildingId"));
@@ -20,10 +32,19 @@ export async function createMachine(formData: FormData) {
     String(formData.get("locationNote") ?? "").trim() || null;
   const lastVerifiedAt =
     String(formData.get("lastVerifiedAt") ?? "").trim() || today();
+  const { code, acceptsCash, cashless } = readPayment(formData);
 
   const [row] = await db
     .insert(machines)
-    .values({ buildingId, floorNumber, locationNote, lastVerifiedAt })
+    .values({
+      buildingId,
+      floorNumber,
+      code,
+      locationNote,
+      acceptsCash,
+      cashless,
+      lastVerifiedAt,
+    })
     .returning({ id: machines.id });
 
   revalidatePath("/admin/machines");
@@ -42,10 +63,19 @@ export async function updateMachine(formData: FormData) {
     String(formData.get("locationNote") ?? "").trim() || null;
   const lastVerifiedAt =
     String(formData.get("lastVerifiedAt") ?? "").trim() || null;
+  const { code, acceptsCash, cashless } = readPayment(formData);
 
   await db
     .update(machines)
-    .set({ buildingId, floorNumber, locationNote, lastVerifiedAt })
+    .set({
+      buildingId,
+      floorNumber,
+      code,
+      locationNote,
+      acceptsCash,
+      cashless,
+      lastVerifiedAt,
+    })
     .where(eq(machines.id, id));
 
   revalidatePath("/admin/machines");
@@ -71,6 +101,7 @@ export async function addMachineProduct(formData: FormData) {
   if (!machineId || !productId) return;
   const priceRaw = String(formData.get("price") ?? "").trim();
   const price = priceRaw === "" ? null : Number(priceRaw);
+  const temperature = String(formData.get("temperature") ?? "").trim() || null;
 
   const existing = await db
     .select({ id: machineProducts.id })
@@ -85,10 +116,17 @@ export async function addMachineProduct(formData: FormData) {
   if (existing.length > 0) {
     await db
       .update(machineProducts)
-      .set({ price, available: true, updatedAt: sql`CURRENT_TIMESTAMP` })
+      .set({
+        price,
+        temperature,
+        available: true,
+        updatedAt: sql`CURRENT_TIMESTAMP`,
+      })
       .where(eq(machineProducts.id, existing[0].id));
   } else {
-    await db.insert(machineProducts).values({ machineId, productId, price });
+    await db
+      .insert(machineProducts)
+      .values({ machineId, productId, price, temperature });
   }
 
   await db
@@ -108,11 +146,12 @@ export async function updateMachineProduct(formData: FormData) {
   if (!id) return;
   const priceRaw = String(formData.get("price") ?? "").trim();
   const price = priceRaw === "" ? null : Number(priceRaw);
+  const temperature = String(formData.get("temperature") ?? "").trim() || null;
   const available = formData.get("available") === "on";
 
   await db
     .update(machineProducts)
-    .set({ price, available, updatedAt: sql`CURRENT_TIMESTAMP` })
+    .set({ price, temperature, available, updatedAt: sql`CURRENT_TIMESTAMP` })
     .where(eq(machineProducts.id, id));
 
   revalidatePath(`/admin/machines/${machineId}`);
