@@ -15,6 +15,12 @@ export function containerLabel(v: string | null | undefined): string {
   return CONTAINERS.find((c) => c.value === v)?.label ?? v;
 }
 
+// 表示用: ペットボトルはマジョリティなので省略し、缶・ビン等のみ表示する
+export function containerLabelForDisplay(v: string | null | undefined): string {
+  if (!v || v === "pet") return "";
+  return containerLabel(v);
+}
+
 // 温度（取扱＝machine_product の属性）
 export const TEMPERATURES = [
   { value: "cold", label: "つめたい", short: "冷", color: "#2563eb" },

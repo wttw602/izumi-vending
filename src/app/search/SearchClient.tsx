@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { SearchRow } from "@/lib/queries";
 import { CATEGORIES, categoryLabel } from "@/lib/categories";
-import { containerLabel, temperatureMeta } from "@/lib/attributes";
+import { containerLabelForDisplay, temperatureMeta } from "@/lib/attributes";
 import { input } from "@/lib/ui";
 
 export function SearchClient({ rows }: { rows: SearchRow[] }) {
@@ -25,12 +25,13 @@ export function SearchClient({ rows }: { rows: SearchRow[] }) {
   const groups = useMemo(() => {
     const map = new Map<string, SearchRow[]>();
     for (const r of filtered) {
-      const key = `${r.productName}__${r.brand ?? ""}`;
+      const key = `${r.productName}__${r.brand ?? ""}__${r.container ?? ""}__${r.sizeMl ?? ""}`;
       const list = map.get(key) ?? [];
       list.push(r);
       map.set(key, list);
     }
-    return [...map.entries()].map(([, list]) => ({
+    return [...map.entries()].map(([key, list]) => ({
+      key,
       product: list[0],
       machines: list,
     }));
@@ -71,9 +72,9 @@ export function SearchClient({ rows }: { rows: SearchRow[] }) {
         </div>
       ) : (
         <div className="space-y-4">
-          {groups.map(({ product, machines }) => (
+          {groups.map(({ key, product, machines }) => (
             <div
-              key={`${product.productName}-${product.brand}`}
+              key={key}
               className="rounded-xl border border-border bg-card p-4"
             >
               <div className="flex items-center justify-between">
@@ -83,7 +84,7 @@ export function SearchClient({ rows }: { rows: SearchRow[] }) {
                     {[
                       product.brand,
                       categoryLabel(product.category),
-                      containerLabel(product.container),
+                      containerLabelForDisplay(product.container),
                       product.sizeMl ? `${product.sizeMl}ml` : "",
                     ]
                       .filter(Boolean)
