@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import Link from "next/link";
 import { submitNewMachineReport } from "../actions";
 import { initialReportState } from "@/lib/report-types";
 import { input, label, btnPrimary } from "@/lib/ui";
@@ -21,9 +22,12 @@ export function NewMachineForm({
     return (
       <div className="rounded-xl border border-accent bg-accent/5 p-6 text-center">
         <p className="font-medium">{state.message}</p>
-        <a href="/" className="mt-3 inline-block text-sm text-accent underline">
+        <Link
+          href="/"
+          className="mt-3 inline-block text-sm text-accent underline"
+        >
           トップに戻る
-        </a>
+        </Link>
       </div>
     );
   }

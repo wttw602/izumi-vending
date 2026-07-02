@@ -2,10 +2,10 @@ import Link from "next/link";
 import { asc } from "drizzle-orm";
 import { db } from "@/db";
 import { products } from "@/db/schema";
-import { createProduct } from "./actions";
-import { CATEGORIES, categoryLabel } from "@/lib/categories";
-import { CONTAINERS, containerLabel } from "@/lib/attributes";
-import { input, label, btnPrimary, card } from "@/lib/ui";
+import ProductCreateForm from "./ProductCreateForm";
+import { categoryLabel } from "@/lib/categories";
+import { containerLabel } from "@/lib/attributes";
+import { card } from "@/lib/ui";
 
 export const dynamic = "force-dynamic";
 
@@ -18,69 +18,10 @@ export default async function AdminProductsPage() {
 
       <section className={card}>
         <h2 className="font-bold">商品を追加</h2>
-        <form action={createProduct} className="mt-3 grid gap-3 sm:grid-cols-2">
-          <div>
-            <label className={label} htmlFor="name">
-              商品名 <span className="text-red-500">*</span>
-            </label>
-            <input id="name" name="name" required className={input} />
-          </div>
-          <div>
-            <label className={label} htmlFor="brand">
-              ブランド（任意）
-            </label>
-            <input id="brand" name="brand" className={input} />
-          </div>
-          <div>
-            <label className={label} htmlFor="category">
-              カテゴリ
-            </label>
-            <select id="category" name="category" className={input}>
-              <option value="">未分類</option>
-              {CATEGORIES.map((c) => (
-                <option key={c.value} value={c.value}>
-                  {c.label}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label className={label} htmlFor="container">
-              容器
-            </label>
-            <select id="container" name="container" className={input}>
-              <option value="">未設定</option>
-              {CONTAINERS.map((c) => (
-                <option key={c.value} value={c.value}>
-                  {c.label}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label className={label} htmlFor="sizeMl">
-              サイズ（ml）
-            </label>
-            <input
-              id="sizeMl"
-              name="sizeMl"
-              type="number"
-              placeholder="500"
-              className={input}
-            />
-          </div>
-          <div>
-            <label className={label} htmlFor="imageUrl">
-              画像URL（任意）
-            </label>
-            <input id="imageUrl" name="imageUrl" className={input} />
-          </div>
-          <div className="sm:col-span-2">
-            <button type="submit" className={btnPrimary}>
-              追加する
-            </button>
-          </div>
-        </form>
+        <p className="mt-1 text-xs text-muted">
+          商品名を入力すると飲料カタログから候補を表示します（選択で各項目を自動入力）。
+        </p>
+        <ProductCreateForm />
       </section>
 
       <section className={card}>

@@ -72,6 +72,28 @@ export const products = sqliteTable("products", {
   imageUrl: text("image_url"),
 });
 
+// 飲料カタログ（メーカー公式サイト等から取得した入力補助用マスタ）
+// メインの products とはFK連結しない独立テーブル。商品登録フォームのサジェスト元。
+export const beverageCatalog = sqliteTable(
+  "beverage_catalog",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    source: text("source").notNull(), // メーカーキー（例: cocacola）
+    sourceId: text("source_id").notNull(), // ソース内の一意ID
+    name: text("name").notNull(),
+    brand: text("brand"), // ブランド/シリーズ
+    maker: text("maker"), // メーカー名（例: 日本コカ・コーラ）
+    category: text("category"), // CATEGORIES の value にマップ済み
+    container: text("container"), // CONTAINERS の value（未取得なら NULL）
+    sizeMl: integer("size_ml"), // 容量(ml)（未取得なら NULL）
+    imageUrl: text("image_url"),
+    jan: text("jan"), // JAN/GTIN（未取得なら NULL）
+    raw: text("raw"), // 元データJSON（デバッグ/再マップ用）
+    fetchedAt: text("fetched_at"), // 取得日時(ISO)
+  },
+  (t) => [unique().on(t.source, t.sourceId)],
+);
+
 // 自販機と商品の中間テーブル
 export const machineProducts = sqliteTable(
   "machine_products",
@@ -169,3 +191,4 @@ export type Machine = typeof machines.$inferSelect;
 export type Product = typeof products.$inferSelect;
 export type MachineProduct = typeof machineProducts.$inferSelect;
 export type Report = typeof reports.$inferSelect;
+export type BeverageCatalogItem = typeof beverageCatalog.$inferSelect;

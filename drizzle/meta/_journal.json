@@ -15,6 +15,13 @@
       "when": 1782911326823,
       "tag": "0001_melted_ironclad",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1782952074538,
+      "tag": "0002_tricky_whiplash",
+      "breakpoints": true
     }
   ]
 }

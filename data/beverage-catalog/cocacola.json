@@ -1,0 +1,522 @@
+[
+  {
+    "source": "cocacola",
+    "sourceId": "001",
+    "name": "コカ・コーラ",
+    "brand": null,
+    "maker": "日本コカ・コーラ",
+    "category": "carbonated",
+    "container": null,
+    "sizeMl": null,
+    "imageUrl": "https://j.cocacola.co.jp/qrt/images/001/01_img.png",
+    "jan": null,
+    "raw": {
+      "sourceId": "001",
+      "name": "コカ・コーラ",
+      "categoryLabel": "コカ・コーラ",
+      "imageUrl": "https://j.cocacola.co.jp/qrt/images/001/01_img.png",
+      "detailUrl": "https://j.cocacola.co.jp/qrt/001/"
+    },
+    "fetchedAt": "2026-07-02T00:32:58.636Z"
+  },
+  {
+    "source": "cocacola",
+    "sourceId": "002",
+    "name": "コカ・コーラ ゼロ",
+    "brand": null,
+    "maker": "日本コカ・コーラ",
+    "category": "carbonated",
+    "container": null,
+    "sizeMl": null,
+    "imageUrl": "https://j.cocacola.co.jp/qrt/images/002/01_img.png",
+    "jan": null,
+    "raw": {
+      "sourceId": "002",
+      "name": "コカ・コーラ ゼロ",
+      "categoryLabel": "コカ・コーラ",
+      "imageUrl": "https://j.cocacola.co.jp/qrt/images/002/01_img.png",
+      "detailUrl": "https://j.cocacola.co.jp/qrt/002/"
+    },
+    "fetchedAt": "2026-07-02T00:32:58.636Z"
+  },
+  {
+    "source": "cocacola",
+    "sourceId": "043",
+    "name": "コカ・コーラ プラス（トクホ）",
+    "brand": null,
+    "maker": "日本コカ・コーラ",
+    "category": "carbonated",
+    "container": null,
+    "sizeMl": null,
+    "imageUrl": "https://j.cocacola.co.jp/qrt/images/043/01_img.png",
+    "jan": null,
+    "raw": {
+      "sourceId": "043",
+      "name": "コカ・コーラ プラス（トクホ）",
+      "categoryLabel": "コカ・コーラ",
+      "imageUrl": "https://j.cocacola.co.jp/qrt/images/043/01_img.png",
+      "detailUrl": "https://j.cocacola.co.jp/qrt/043/"
+    },
+    "fetchedAt": "2026-07-02T00:32:58.636Z"
+  },
+  {
+    "source": "cocacola",
+    "sourceId": "005",
+    "name": "ファンタ",
+    "brand": null,
+    "maker": "日本コカ・コーラ",
+    "category": "carbonated",
+    "container": null,
+    "sizeMl": null,
+    "imageUrl": "https://j.cocacola.co.jp/qrt/images/005/01_img.png",
+    "jan": null,
+    "raw": {
+      "sourceId": "005",
+      "name": "ファンタ",
+      "categoryLabel": "炭酸飲料",
+      "imageUrl": "https://j.cocacola.co.jp/qrt/images/005/01_img.png",
+      "detailUrl": "https://j.cocacola.co.jp/qrt/005/"
+    },
+    "fetchedAt": "2026-07-02T00:32:58.636Z"
+  },
+  {
+    "source": "cocacola",
+    "sourceId": "006",
+    "name": "スプライト",
+    "brand": null,
+    "maker": "日本コカ・コーラ",
+    "category": "carbonated",
+    "container": null,
+    "sizeMl": null,
+    "imageUrl": "https://j.cocacola.co.jp/qrt/images/006/01_img.png",
+    "jan": null,
+    "raw": {
+      "sourceId": "006",
+      "name": "スプライト",
+      "categoryLabel": "炭酸飲料",
+      "imageUrl": "https://j.cocacola.co.jp/qrt/images/006/01_img.png",
+      "detailUrl": "https://j.cocacola.co.jp/qrt/006/"
+    },
+    "fetchedAt": "2026-07-02T00:32:58.636Z"
+  },
+  {
+    "source": "cocacola",
+    "sourceId": "007",
+    "name": "カナダドライ",
+    "brand": null,
+    "maker": "日本コカ・コーラ",
+    "category": "carbonated",
+    "container": null,
+    "sizeMl": null,
+    "imageUrl": "https://j.cocacola.co.jp/qrt/images/007/01_img.png",
+    "jan": null,
+    "raw": {
+      "sourceId": "007",
+      "name": "カナダドライ",
+      "categoryLabel": "炭酸飲料",
+      "imageUrl": "https://j.cocacola.co.jp/qrt/images/007/01_img.png",
+      "detailUrl": "https://j.cocacola.co.jp/qrt/007/"
+    },
+    "fetchedAt": "2026-07-02T00:32:58.636Z"
+  },
+  {
+    "source": "cocacola",
+    "sourceId": "008",
+    "name": "ドクターペッパー",
+    "brand": null,
+    "maker": "日本コカ・コーラ",
+    "category": "carbonated",
+    "container": null,
+    "sizeMl": null,
+    "imageUrl": "https://j.cocacola.co.jp/qrt/images/008/01_img.png",
+    "jan": null,
+    "raw": {
+      "sourceId": "008",
+      "name": "ドクターペッパー",
+      "categoryLabel": "炭酸飲料",
+      "imageUrl": "https://j.cocacola.co.jp/qrt/images/008/01_img.png",
+      "detailUrl": "https://j.cocacola.co.jp/qrt/008/"
+    },
+    "fetchedAt": "2026-07-02T00:32:58.636Z"
+  },
+  {
+    "source": "cocacola",
+    "sourceId": "011",
+    "name": "加糖、ミルク入",
+    "brand": null,
+    "maker": "日本コカ・コーラ",
+    "category": "coffee",
+    "container": null,
+    "sizeMl": null,
+    "imageUrl": "https://j.cocacola.co.jp/qrt/images/011/02_img.png",
+    "jan": null,
+    "raw": {
+      "sourceId": "011",
+      "name": "加糖、ミルク入",
+      "categoryLabel": "コーヒー",
+      "imageUrl": "https://j.cocacola.co.jp/qrt/images/011/02_img.png",
+      "detailUrl": "https://j.cocacola.co.jp/qrt/011/"
+    },
+    "fetchedAt": "2026-07-02T00:32:58.636Z"
+  },
+  {
+    "source": "cocacola",
+    "sourceId": "012",
+    "name": "微糖",
+    "brand": null,
+    "maker": "日本コカ・コーラ",
+    "category": "coffee",
+    "container": null,
+    "sizeMl": null,
+    "imageUrl": "https://j.cocacola.co.jp/qrt/images/012/01_img.png",
+    "jan": null,
+    "raw": {
+      "sourceId": "012",
+      "name": "微糖",
+      "categoryLabel": "コーヒー",
+      "imageUrl": "https://j.cocacola.co.jp/qrt/images/012/01_img.png",
+      "detailUrl": "https://j.cocacola.co.jp/qrt/012/"
+    },
+    "fetchedAt": "2026-07-02T00:32:58.636Z"
+  },
+  {
+    "source": "cocacola",
+    "sourceId": "013",
+    "name": "ブラック",
+    "brand": null,
+    "maker": "日本コカ・コーラ",
+    "category": "coffee",
+    "container": null,
+    "sizeMl": null,
+    "imageUrl": "https://j.cocacola.co.jp/qrt/images/013/15_img.png",
+    "jan": null,
+    "raw": {
+      "sourceId": "013",
+      "name": "ブラック",
+      "categoryLabel": "コーヒー",
+      "imageUrl": "https://j.cocacola.co.jp/qrt/images/013/15_img.png",
+      "detailUrl": "https://j.cocacola.co.jp/qrt/013/"
+    },
+    "fetchedAt": "2026-07-02T00:32:58.636Z"
+  },
+  {
+    "source": "cocacola",
+    "sourceId": "014",
+    "name": "カフェオレ/カフェラテ",
+    "brand": null,
+    "maker": "日本コカ・コーラ",
+    "category": "coffee",
+    "container": null,
+    "sizeMl": null,
+    "imageUrl": "https://j.cocacola.co.jp/qrt/images/014/48_img.png",
+    "jan": null,
+    "raw": {
+      "sourceId": "014",
+      "name": "カフェオレ/カフェラテ",
+      "categoryLabel": "コーヒー",
+      "imageUrl": "https://j.cocacola.co.jp/qrt/images/014/48_img.png",
+      "detailUrl": "https://j.cocacola.co.jp/qrt/014/"
+    },
+    "fetchedAt": "2026-07-02T00:32:58.636Z"
+  },
+  {
+    "source": "cocacola",
+    "sourceId": "015",
+    "name": "ココア",
+    "brand": null,
+    "maker": "日本コカ・コーラ",
+    "category": "other",
+    "container": null,
+    "sizeMl": null,
+    "imageUrl": "https://j.cocacola.co.jp/qrt/images/015/04_img.png",
+    "jan": null,
+    "raw": {
+      "sourceId": "015",
+      "name": "ココア",
+      "categoryLabel": "ココア",
+      "imageUrl": "https://j.cocacola.co.jp/qrt/images/015/04_img.png",
+      "detailUrl": "https://j.cocacola.co.jp/qrt/015/"
+    },
+    "fetchedAt": "2026-07-02T00:32:58.636Z"
+  },
+  {
+    "source": "cocacola",
+    "sourceId": "017",
+    "name": "ミニッツメイド",
+    "brand": null,
+    "maker": "日本コカ・コーラ",
+    "category": "juice",
+    "container": null,
+    "sizeMl": null,
+    "imageUrl": "https://j.cocacola.co.jp/qrt/images/017/01_img.png",
+    "jan": null,
+    "raw": {
+      "sourceId": "017",
+      "name": "ミニッツメイド",
+      "categoryLabel": "ジュース",
+      "imageUrl": "https://j.cocacola.co.jp/qrt/images/017/01_img.png",
+      "detailUrl": "https://j.cocacola.co.jp/qrt/017/"
+    },
+    "fetchedAt": "2026-07-02T00:32:58.636Z"
+  },
+  {
+    "source": "cocacola",
+    "sourceId": "024",
+    "name": "乳性炭酸",
+    "brand": null,
+    "maker": "日本コカ・コーラ",
+    "category": "other",
+    "container": null,
+    "sizeMl": null,
+    "imageUrl": "https://j.cocacola.co.jp/qrt/images/024/01_img.png",
+    "jan": null,
+    "raw": {
+      "sourceId": "024",
+      "name": "乳性炭酸",
+      "categoryLabel": "乳性",
+      "imageUrl": "https://j.cocacola.co.jp/qrt/images/024/01_img.png",
+      "detailUrl": "https://j.cocacola.co.jp/qrt/024/"
+    },
+    "fetchedAt": "2026-07-02T00:32:58.636Z"
+  },
+  {
+    "source": "cocacola",
+    "sourceId": "025",
+    "name": "エナジー",
+    "brand": null,
+    "maker": "日本コカ・コーラ",
+    "category": "energy",
+    "container": null,
+    "sizeMl": null,
+    "imageUrl": "https://j.cocacola.co.jp/qrt/images/025/01_img.png",
+    "jan": null,
+    "raw": {
+      "sourceId": "025",
+      "name": "エナジー",
+      "categoryLabel": "エナジー",
+      "imageUrl": "https://j.cocacola.co.jp/qrt/images/025/01_img.png",
+      "detailUrl": "https://j.cocacola.co.jp/qrt/025/"
+    },
+    "fetchedAt": "2026-07-02T00:32:58.636Z"
+  },
+  {
+    "source": "cocacola",
+    "sourceId": "027",
+    "name": "スポーツ",
+    "brand": null,
+    "maker": "日本コカ・コーラ",
+    "category": "sports",
+    "container": null,
+    "sizeMl": null,
+    "imageUrl": "https://j.cocacola.co.jp/qrt/images/027/01_img.png",
+    "jan": null,
+    "raw": {
+      "sourceId": "027",
+      "name": "スポーツ",
+      "categoryLabel": "スポーツ",
+      "imageUrl": "https://j.cocacola.co.jp/qrt/images/027/01_img.png",
+      "detailUrl": "https://j.cocacola.co.jp/qrt/027/"
+    },
+    "fetchedAt": "2026-07-02T00:32:58.636Z"
+  },
+  {
+    "source": "cocacola",
+    "sourceId": "028",
+    "name": "お茶",
+    "brand": null,
+    "maker": "日本コカ・コーラ",
+    "category": "tea",
+    "container": null,
+    "sizeMl": null,
+    "imageUrl": "https://j.cocacola.co.jp/qrt/images/028/02_img.jpg",
+    "jan": null,
+    "raw": {
+      "sourceId": "028",
+      "name": "お茶",
+      "categoryLabel": "お茶",
+      "imageUrl": "https://j.cocacola.co.jp/qrt/images/028/02_img.jpg",
+      "detailUrl": "https://j.cocacola.co.jp/qrt/028/"
+    },
+    "fetchedAt": "2026-07-02T00:32:58.636Z"
+  },
+  {
+    "source": "cocacola",
+    "sourceId": "029",
+    "name": "緑茶",
+    "brand": null,
+    "maker": "日本コカ・コーラ",
+    "category": "tea",
+    "container": null,
+    "sizeMl": null,
+    "imageUrl": "https://j.cocacola.co.jp/qrt/images/029/01_img.png",
+    "jan": null,
+    "raw": {
+      "sourceId": "029",
+      "name": "緑茶",
+      "categoryLabel": "お茶",
+      "imageUrl": "https://j.cocacola.co.jp/qrt/images/029/01_img.png",
+      "detailUrl": "https://j.cocacola.co.jp/qrt/029/"
+    },
+    "fetchedAt": "2026-07-02T00:32:58.636Z"
+  },
+  {
+    "source": "cocacola",
+    "sourceId": "030",
+    "name": "ブレンド茶",
+    "brand": null,
+    "maker": "日本コカ・コーラ",
+    "category": "tea",
+    "container": null,
+    "sizeMl": null,
+    "imageUrl": "https://j.cocacola.co.jp/qrt/images/030/01_img.png",
+    "jan": null,
+    "raw": {
+      "sourceId": "030",
+      "name": "ブレンド茶",
+      "categoryLabel": "お茶",
+      "imageUrl": "https://j.cocacola.co.jp/qrt/images/030/01_img.png",
+      "detailUrl": "https://j.cocacola.co.jp/qrt/030/"
+    },
+    "fetchedAt": "2026-07-02T00:32:58.636Z"
+  },
+  {
+    "source": "cocacola",
+    "sourceId": "033",
+    "name": "紅茶",
+    "brand": null,
+    "maker": "日本コカ・コーラ",
+    "category": "tea",
+    "container": null,
+    "sizeMl": null,
+    "imageUrl": "https://j.cocacola.co.jp/qrt/images/033/14_img.png",
+    "jan": null,
+    "raw": {
+      "sourceId": "033",
+      "name": "紅茶",
+      "categoryLabel": "紅茶",
+      "imageUrl": "https://j.cocacola.co.jp/qrt/images/033/14_img.png",
+      "detailUrl": "https://j.cocacola.co.jp/qrt/033/"
+    },
+    "fetchedAt": "2026-07-02T00:32:58.636Z"
+  },
+  {
+    "source": "cocacola",
+    "sourceId": "034",
+    "name": "レモンティー",
+    "brand": null,
+    "maker": "日本コカ・コーラ",
+    "category": "tea",
+    "container": null,
+    "sizeMl": null,
+    "imageUrl": "https://j.cocacola.co.jp/qrt/images/034/02_img.png",
+    "jan": null,
+    "raw": {
+      "sourceId": "034",
+      "name": "レモンティー",
+      "categoryLabel": "紅茶",
+      "imageUrl": "https://j.cocacola.co.jp/qrt/images/034/02_img.png",
+      "detailUrl": "https://j.cocacola.co.jp/qrt/034/"
+    },
+    "fetchedAt": "2026-07-02T00:32:58.636Z"
+  },
+  {
+    "source": "cocacola",
+    "sourceId": "035",
+    "name": "ミルクティー",
+    "brand": null,
+    "maker": "日本コカ・コーラ",
+    "category": "tea",
+    "container": null,
+    "sizeMl": null,
+    "imageUrl": "https://j.cocacola.co.jp/qrt/images/035/01_img.png",
+    "jan": null,
+    "raw": {
+      "sourceId": "035",
+      "name": "ミルクティー",
+      "categoryLabel": "紅茶",
+      "imageUrl": "https://j.cocacola.co.jp/qrt/images/035/01_img.png",
+      "detailUrl": "https://j.cocacola.co.jp/qrt/035/"
+    },
+    "fetchedAt": "2026-07-02T00:32:58.636Z"
+  },
+  {
+    "source": "cocacola",
+    "sourceId": "037",
+    "name": "水",
+    "brand": null,
+    "maker": "日本コカ・コーラ",
+    "category": "water",
+    "container": null,
+    "sizeMl": null,
+    "imageUrl": "https://j.cocacola.co.jp/qrt/images/037/01_img.png",
+    "jan": null,
+    "raw": {
+      "sourceId": "037",
+      "name": "水",
+      "categoryLabel": "水",
+      "imageUrl": "https://j.cocacola.co.jp/qrt/images/037/01_img.png",
+      "detailUrl": "https://j.cocacola.co.jp/qrt/037/"
+    },
+    "fetchedAt": "2026-07-02T00:32:58.636Z"
+  },
+  {
+    "source": "cocacola",
+    "sourceId": "039",
+    "name": "フレーバーウォーター",
+    "brand": null,
+    "maker": "日本コカ・コーラ",
+    "category": "water",
+    "container": null,
+    "sizeMl": null,
+    "imageUrl": "https://j.cocacola.co.jp/qrt/images/039/01_img.png",
+    "jan": null,
+    "raw": {
+      "sourceId": "039",
+      "name": "フレーバーウォーター",
+      "categoryLabel": "水",
+      "imageUrl": "https://j.cocacola.co.jp/qrt/images/039/01_img.png",
+      "detailUrl": "https://j.cocacola.co.jp/qrt/039/"
+    },
+    "fetchedAt": "2026-07-02T00:32:58.636Z"
+  },
+  {
+    "source": "cocacola",
+    "sourceId": "040",
+    "name": "フレーバードスパークリング",
+    "brand": null,
+    "maker": "日本コカ・コーラ",
+    "category": "water",
+    "container": null,
+    "sizeMl": null,
+    "imageUrl": "https://j.cocacola.co.jp/qrt/images/040/01_img.png",
+    "jan": null,
+    "raw": {
+      "sourceId": "040",
+      "name": "フレーバードスパークリング",
+      "categoryLabel": "水",
+      "imageUrl": "https://j.cocacola.co.jp/qrt/images/040/01_img.png",
+      "detailUrl": "https://j.cocacola.co.jp/qrt/040/"
+    },
+    "fetchedAt": "2026-07-02T00:32:58.636Z"
+  },
+  {
+    "source": "cocacola",
+    "sourceId": "041",
+    "name": "スープ",
+    "brand": null,
+    "maker": "日本コカ・コーラ",
+    "category": "soup",
+    "container": null,
+    "sizeMl": null,
+    "imageUrl": "https://j.cocacola.co.jp/qrt/images/041/05_img.png",
+    "jan": null,
+    "raw": {
+      "sourceId": "041",
+      "name": "スープ",
+      "categoryLabel": "スープ",
+      "imageUrl": "https://j.cocacola.co.jp/qrt/images/041/05_img.png",
+      "detailUrl": "https://j.cocacola.co.jp/qrt/041/"
+    },
+    "fetchedAt": "2026-07-02T00:32:58.636Z"
+  }
+]
