@@ -140,7 +140,7 @@ export default async function AdminMachineDetailPage({
                 <div className="mt-2 flex flex-wrap items-center gap-3">
                   <form
                     action={updateMachineProduct}
-                    className="flex items-center gap-2"
+                    className="flex flex-wrap items-center gap-2"
                   >
                     <input type="hidden" name="id" value={mp.id} />
                     <input
@@ -168,7 +168,7 @@ export default async function AdminMachineDetailPage({
                         </option>
                       ))}
                     </select>
-                    <label className="flex items-center gap-1 text-sm">
+                    <label className="flex items-center gap-1 whitespace-nowrap text-sm">
                       <input
                         type="checkbox"
                         name="available"

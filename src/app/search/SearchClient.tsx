@@ -90,7 +90,7 @@ export function SearchClient({ rows }: { rows: SearchRow[] }) {
                       .join(" ・ ")}
                   </span>
                 </div>
-                <span className="text-xs text-muted">
+                <span className="ml-2 shrink-0 whitespace-nowrap text-xs text-muted">
                   {machines.length} 台
                 </span>
               </div>

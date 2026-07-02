@@ -52,29 +52,29 @@ export default function RootLayout({
     <html lang="ja" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
         <header className="border-b border-border bg-card">
-          <nav className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
+          <nav className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
             <Link
               href="/"
-              className="text-base font-bold tracking-tight sm:text-lg"
+              className="text-base font-bold leading-tight tracking-tight sm:text-lg"
             >
               🥤 明治大学和泉キャンパス 自販機マップ
             </Link>
-            <div className="flex items-center gap-1 text-sm">
+            <div className="flex shrink-0 items-center gap-1 text-sm">
               <Link
                 href="/"
-                className="rounded-md px-3 py-1.5 hover:bg-background"
+                className="whitespace-nowrap rounded-md px-3 py-1.5 hover:bg-background"
               >
                 マップ
               </Link>
               <Link
                 href="/search"
-                className="rounded-md px-3 py-1.5 hover:bg-background"
+                className="whitespace-nowrap rounded-md px-3 py-1.5 hover:bg-background"
               >
                 飲料で探す
               </Link>
               <Link
                 href="/report/new-machine"
-                className="rounded-md bg-accent px-3 py-1.5 font-medium text-accent-fg hover:opacity-90"
+                className="whitespace-nowrap rounded-md bg-accent px-3 py-1.5 font-medium text-accent-fg hover:opacity-90"
               >
                 報告する
               </Link>
