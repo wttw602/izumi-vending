@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "vercel-build": "tsx src/db/migrate.ts && next build",
+    "vercel-build": "tsx src/db/migrate.ts && (tsx scripts/beverage-catalog/import.ts || echo '[vercel-build] catalog import failed (non-fatal), continuing') && next build",
     "start": "next start",
     "lint": "eslint",
     "db:generate": "drizzle-kit generate",

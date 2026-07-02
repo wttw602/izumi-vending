@@ -81,4 +81,9 @@ async function main() {
   console.log(`合計 ${total}件を upsert しました。`);
 }
 
-main();
+main()
+  .then(() => process.exit(0))
+  .catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
