@@ -14,6 +14,7 @@ import { categoryLabel } from "@/lib/categories";
 import {
   CASHLESS_METHODS,
   TEMPERATURES,
+  containerLabel,
   parseCashless,
   temperatureLabel,
 } from "@/lib/attributes";
@@ -25,6 +26,16 @@ import {
   btnDanger,
   card,
 } from "@/lib/ui";
+
+// 容器・容量を「ペットボトル・500ml」形式でまとめる（ペット/缶の判別用）
+function productDetail(
+  container: string | null,
+  sizeMl: number | null,
+): string {
+  return [containerLabel(container), sizeMl ? `${sizeMl}ml` : ""]
+    .filter(Boolean)
+    .join("・");
+}
 
 export const dynamic = "force-dynamic";
 
@@ -58,6 +69,8 @@ export default async function AdminMachineDetailPage({
         productName: products.name,
         productBrand: products.brand,
         productCategory: products.category,
+        productContainer: products.container,
+        productSizeMl: products.sizeMl,
       })
       .from(machineProducts)
       .innerJoin(products, eq(machineProducts.productId, products.id))
@@ -66,6 +79,21 @@ export default async function AdminMachineDetailPage({
   ]);
 
   const building = buildingRows.find((b) => b.id === machine.buildingId);
+
+  // 商品プルダウンをメーカー（brand）ごとにグループ化。brand未設定は「その他」に。
+  const productGroups = (() => {
+    const map = new Map<string, typeof productRows>();
+    for (const p of productRows) {
+      const key = p.brand?.trim() || "その他";
+      if (!map.has(key)) map.set(key, []);
+      map.get(key)!.push(p);
+    }
+    return [...map.entries()].sort((a, b) => {
+      if (a[0] === "その他") return 1;
+      if (b[0] === "その他") return -1;
+      return a[0].localeCompare(b[0], "ja");
+    });
+  })();
 
   return (
     <div className="space-y-6">
@@ -100,6 +128,7 @@ export default async function AdminMachineDetailPage({
                     <span className="ml-2 text-xs text-muted">
                       {[
                         mp.productBrand,
+                        productDetail(mp.productContainer, mp.productSizeMl),
                         categoryLabel(mp.productCategory),
                         temperatureLabel(mp.temperature),
                       ]
@@ -194,11 +223,17 @@ export default async function AdminMachineDetailPage({
                   required
                   className={input}
                 >
-                  {productRows.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.name}
-                      {p.brand ? `（${p.brand}）` : ""}
-                    </option>
+                  {productGroups.map(([maker, items]) => (
+                    <optgroup key={maker} label={maker}>
+                      {items.map((p) => {
+                        const detail = productDetail(p.container, p.sizeMl);
+                        return (
+                          <option key={p.id} value={p.id}>
+                            {detail ? `${p.name}（${detail}）` : p.name}
+                          </option>
+                        );
+                      })}
+                    </optgroup>
                   ))}
                 </select>
               </div>
