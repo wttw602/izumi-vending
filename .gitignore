@@ -43,3 +43,6 @@ local.db-*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 雛形はコミットする（実際の値は .env.local に書く）
+!.env.example

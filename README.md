@@ -18,7 +18,7 @@
 
 ```bash
 npm install
-cp .env.example .env.local   # 値を編集（開発は下記デフォルトで動く）
+cp .env.example .env.local   # ADMIN_PASSWORD / SESSION_SECRET を必ず自分の値に書き換える
 npm run db:generate          # スキーマからマイグレーションSQLを生成（初回のみ/変更時）
 npm run db:migrate           # ローカルDBに適用
 npm run db:seed              # サンプルデータ投入（任意）
@@ -28,7 +28,7 @@ npm run dev                  # http://localhost:3000
 開発時は `TURSO_DATABASE_URL` を空にしておくと、ローカルの `local.db`（SQLiteファイル）で動作する。Turso アカウントは不要。
 
 - 公開サイト: `/`
-- 管理画面: `/admin`（`.env.local` の `ADMIN_PASSWORD` でログイン。デフォルト `admin1234`）
+- 管理画面: `/admin`（`.env.local` に設定した `ADMIN_PASSWORD` でログイン。デフォルト値はなく、未設定だとログインできない）
 
 ## 環境変数
 
